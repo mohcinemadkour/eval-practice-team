@@ -5,9 +5,9 @@
 |---|---|---|---|---|
 | Agent runs | Nova every 6h · Scout daily · Forge every 2h · Sentinel every 2h (+1h) | Agents | Cloud scheduled tasks → `/<role>-run` | Board moves, PRs, run-log lines |
 | Meeting prep | 30 min before each stand-up | Nova, with every agent in report mode | `/meeting-prep` → a `type:meeting` issue | Brief: at most 3 decisions, blocked items, reports, pipeline |
-| Stand-up | Mon/Wed/Fri 10:00, 20 min (skip it if the brief says so) | Owner, with Claude chairing | `/standup` | Board moves, `type:decision` issues, rule-change PRs |
-| Weekly review | Fri 16:00, 45 min | Owner, Nova, Scout | `/weekly-review` | Next week's top 3, KPI check, training change |
-| Strategy | First Monday of the month, 60 min | Owner | Weekly review plus specs 00/01/09 | Spec PRs: pass, pivot or stop per hypothesis |
+| Stand-up | Mon and Thu 11:00 (Africa/El_Aaiun), 20 min (skip it if the brief says so) | Owner, with Claude chairing | `/standup` | Board moves, `type:decision` issues, rule-change PRs |
+| Weekly review | Thu 11:00, right after the stand-up (45 min in total) | Owner, Nova, Scout | `/weekly-review` | Next week's top 3, KPI check, training change |
+| Strategy | First Monday of the month, 11:00, 60 min (replaces that stand-up) | Owner | Weekly review plus specs 00/01/09 | Spec PRs: pass, pivot or stop per hypothesis |
 | All-hands | Any time | Everyone | `/all-hands "<question>"` | A combined answer, then a decision |
 
 ## Escalation: what always reaches the owner

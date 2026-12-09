@@ -1,5 +1,5 @@
 ---
-description: Weekly review with the human (Fridays, about 45 minutes)
+description: Weekly review with the human (Thursdays at 11:00, right after the stand-up, 45 minutes in total)
 ---
 You chair the weekly review with the human.
 1. Read this week's digest, the closed meeting issues, `type:decision` issues and CHANGELOG.md entries from the last 7 days, and `node scripts/metrics.mjs` if it exists.

@@ -14,7 +14,7 @@
    | Scout | daily, 07:00 local | `/scout-run` |
    | Forge | every 2h | `/forge-run` |
    | Sentinel | every 2h, offset by 1h | `/sentinel-run` |
-   | Meeting prep | Mon/Wed/Fri at 09:30 local | `/meeting-prep` |
+   | Meeting prep | Mon and Thu at 10:30 (Africa/El_Aaiun) | `/meeting-prep` |
    Fallback without cloud tasks: cron or GitHub Actions calling `scripts/run-agent.sh <role>` with `ANTHROPIC_API_KEY`.
 
 ## Day to day

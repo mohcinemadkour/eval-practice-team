@@ -14,5 +14,5 @@ Strategic and architectural decisions. Operational decisions made in meetings ar
 | D-8 | Orchestration | Schedules + labels, no orchestrator | Principle from the talk; tested by H2 | ACCEPTED |
 | D-9 | Stack | JS (ESM) with no build step for the clinic and scripts; Python for `evalkit` | Workers run ESM natively; Python is the lingua franca of evaluation | ACCEPTED |
 | D-10 | Outreach | Agents **draft only**; the board CLI makes `draft-ready → sent` human-only | Nothing reaches a real person without the owner | ACCEPTED 2026-12-09 |
-| D-11 | Meetings | Stand-up Mon/Wed/Fri 10:00 (20 min), weekly review Fri 16:00 (45 min), monthly strategy session; time zone TBD by the owner | See 11-operating-model.md | ACCEPTED (times may change) |
+| D-11 | Meetings | Mon and Thu 11:00 Africa/El_Aaiun: Monday is a 20-min stand-up, Thursday is stand-up plus weekly review (45 min); monthly strategy on the first Monday | See 11-operating-model.md | ACCEPTED 2026-12-09 (set by the owner) |
 | D-12 | Approvals on GitHub | Sentinel posts a review **comment** with a per-criterion table; branch protection requires CI, not an approval | GitHub blocks self-approval when all agents share one account | ACCEPTED |
