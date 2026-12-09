@@ -6,7 +6,7 @@ export const AGENT_ROLES = ROLES.filter(r => r !== 'human');
 /** Work tickets (track:build = Forge, track:market = Scout) */
 export const WORK = ['backlog', 'ready', 'in-progress', 'in-review', 'changes-requested', 'done', 'released', 'blocked'];
 /** Prospect pipeline (type:prospect) */
-export const PIPE = ['identified', 'researched', 'draft-ready', 'sent', 'in-conversation', 'won', 'lost', 'parked'];
+export const PIPE = ['identified', 'researched', 'draft-ready', 'sent', 'in-conversation', 'won', 'lost', 'parked', 'blocked'];
 
 export const PRIORITIES = ['P1', 'P2', 'P3'];
 export const TYPES = ['feature', 'bug', 'chore', 'research', 'case-study', 'digest', 'meeting', 'decision', 'prospect', 'runlog'];
@@ -43,6 +43,11 @@ const PIPE_RULES = [
   ['in-conversation', 'lost', ['human']],
   ['*', 'parked', ['scout', 'nova', 'human']],
   ['parked', 'identified', ['nova', 'human']],
+  ['*', 'blocked', ['nova', 'scout', 'forge', 'sentinel', 'human']],      // a question for the owner (e.g. pricing)
+  ['blocked', 'identified', ['nova', 'human']],
+  ['blocked', 'researched', ['nova', 'human']],
+  ['blocked', 'draft-ready', ['nova', 'human']],
+  ['blocked', 'parked', ['nova', 'human']],
 ];
 
 export const kindOf = t => (t.labels || []).includes('type:prospect') ? 'prospect' : 'work';
@@ -74,7 +79,7 @@ export function checkWip(tickets, ticket, to) {
 }
 
 export function ownerFor(kind, status, track = 'build') {
-  if (kind === 'prospect') return { identified: 'scout', researched: 'scout', 'draft-ready': 'human', sent: 'human', 'in-conversation': 'human' }[status] || null;
+  if (kind === 'prospect') return { identified: 'scout', researched: 'scout', 'draft-ready': 'human', sent: 'human', 'in-conversation': 'human', blocked: 'human' }[status] || null;
   return { backlog: 'nova', ready: makerFor(track), 'in-progress': makerFor(track), 'changes-requested': makerFor(track), 'in-review': 'sentinel', done: 'nova', blocked: 'human' }[status] || null;
 }
 

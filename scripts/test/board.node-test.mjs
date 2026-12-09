@@ -44,6 +44,9 @@ test('prospect pipeline: only the human sends', () => {
   assert.ok(mv('draft-ready', 'sent', 'human'));
   assert.ok(mv('sent', 'draft-ready', 'nova'));
   assert.ok(!mv('in-conversation', 'won', 'scout'));
+  assert.ok(mv('identified', 'blocked', 'nova'), 'prospects can be blocked (pricing questions)');
+  assert.ok(core.canMove({ kind: 'prospect', from: 'blocked', to: 'draft-ready', role: 'nova', nonHumanCommenter: true }).ok === false);
+  assert.ok(!mv('blocked', 'sent', 'nova'));
 });
 
 test('WIP limits per track', () => {

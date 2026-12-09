@@ -7,6 +7,10 @@ turns=$(node -e "const c=require('./team.config.json');console.log(c.max_turns['
 cmd="/${role}-run"; [ "$role" = meeting-prep ] && cmd="/meeting-prep"
 agent_role="$role"; [ "$role" = meeting-prep ] && agent_role="nova"
 mkdir -p runs
+# Pass the repo's allow/deny lists explicitly: headless runs in an untrusted checkout ignore .claude/settings.json.
+allow=$(node -e "console.log(require('./.claude/settings.json').permissions.allow.join(','))")
+deny=$(node -e "console.log(require('./.claude/settings.json').permissions.deny.join(','))")
 CLAUDE_AGENT_ROLE="$agent_role" claude -p "$cmd" --max-turns "$turns" --permission-mode acceptEdits \
+  --allowedTools "$allow" --disallowedTools "$deny" \
   --output-format json > "runs/$role-$(date -u +%Y%m%dT%H%M%SZ).json"
 echo "done: $role"

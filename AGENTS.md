@@ -30,7 +30,7 @@ node scripts/board.mjs comment <n> --by <role> --body "…"        log --by <rol
 Work: `backlog →(nova) ready →(maker) in-progress →(maker) in-review →(sentinel) done →(nova) released`.
 `in-review →(sentinel) changes-requested →(maker) in-progress`. Any agent can move anything to `blocked`, with a question.
 The maker is forge on `track:build` and scout on `track:market`.
-Prospects: `identified →(scout) researched →(scout) draft-ready →(HUMAN ONLY) sent → in-conversation → won | lost`.
+Prospects: `identified →(scout) researched →(scout) draft-ready →(HUMAN ONLY) sent → in-conversation → won | lost`; any agent → `blocked` with a question (e.g. pricing).
 An illegal move exits non-zero. That means you are out of your lane, so stop.
 
 ## Hard rules

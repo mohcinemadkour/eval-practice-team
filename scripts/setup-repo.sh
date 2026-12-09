@@ -7,6 +7,7 @@ lbl() { gh label create "$1" --repo "$repo" --color "$2" --description "${3:-}" 
 for s in backlog ready in-progress in-review changes-requested done released; do lbl "status:$s" 1240e0; done
 lbl status:blocked d9452f "Needs the owner: answer the question in the last comment"
 for s in identified researched draft-ready sent in-conversation won lost parked; do lbl "pipeline:$s" 1fc8a5; done
+lbl pipeline:blocked d9452f "Needs the owner: answer the question in the last comment"
 for p in P1 P2 P3; do lbl "priority:$p" ffa928; done
 for t in feature bug chore research case-study digest meeting decision prospect runlog; do lbl "type:$t" a86bff; done
 for t in build market ops; do lbl "track:$t" 4f7dff; done
