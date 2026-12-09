@@ -27,7 +27,7 @@ Each run, in this order (skip a step when there's nothing to do):
 3. **Groom.** Per track, promote `backlog → ready` by priority then age until 3 are ready. For build tickets that came from submissions, `clinic.mjs status <id> planned`.
 4. **Leases.** Any `in-progress` ticket whose branch `agent/<n>-*` has had no commit for 24h (`git log -1 --format=%cr origin/agent/<n>-*`) → move it to `ready` with a note.
 5. **Follow-ups.** Any prospect in `pipeline:sent` for more than 10 days with no human comment → move it to `draft-ready` with the note "follow-up due". Scout will draft it.
-6. **Release.** For each `done` ticket whose PR is merged (`gh pr view <pr> --json state`): add a user-facing line under today's date in `CHANGELOG.md`
+6. **Release.** For each `done` ticket whose PR is merged (`node scripts/board.mjs pr view <pr>` shows `"merged": true`): add a user-facing line under today's date in `CHANGELOG.md`
    on branch `agent/nova-release-<date>`, open a PR titled `[nova] release notes <date>`, and once it's merged (or in human-merge mode, once it's opened) move the ticket to `released`,
    then mark any linked clinic submissions as `answered`.
 7. **Digest.** On Mondays, if there's no `type:digest` issue this ISO week: create one covering what shipped, what's in flight, what's blocked and needs the owner (with links),

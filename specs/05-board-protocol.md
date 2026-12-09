@@ -71,7 +71,7 @@ board find-request <request-id>               # dedupe helper: issue that refere
 
 Behaviour:
 - Every mutation: (1) re-reads the issue (claim-then-recheck), (2) validates the transition and the role, (3) checks the WIP limits,
-  (4) swaps the status and owner labels in one `gh issue edit`, (5) posts an audit comment, `<!-- agent:<role> --> **<from> → <to>** — <note>`.
+  (4) swaps the status and owner labels in one REST call (`gh api`; GraphQL is unavailable in Claude Code cloud sessions), (5) posts an audit comment, `<!-- agent:<role> --> **<from> → <to>** — <note>`.
 - Exit codes: `0` ok, `2` illegal transition, `3` WIP limit, `4` stale state (someone else moved it), `5` validation error.
 - `--role human` is refused when `CI=true` or `CLAUDE_AGENT_ROLE` is set, so agents can't impersonate a human.
 - Pure logic (the transition matrix, the template validator) lives in `scripts/board-core.mjs` and is unit-tested without network access.

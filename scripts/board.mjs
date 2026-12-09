@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Board CLI: the ONLY way agents change ticket state. Spec: specs/05-board-protocol.md
-// Backends: github (default, via `gh`) or local (BOARD_BACKEND=local, JSON in .board/state.json) for dry runs and tests.
+// Backends: github (default, REST via `gh api`) or local (BOARD_BACKEND=local, JSON in .board/state.json) for dry runs and tests.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,16 +44,33 @@ const local = {
   close(n) { this.update(n, t => { t.state = 'closed'; }); },
   editBody(n, body) { this.update(n, t => { t.body = body; }); },
 };
-const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+// GitHub backend over the REST API only (`gh api`): Claude Code cloud sessions cannot use GraphQL, so no `gh issue`/`gh pr`.
+function repoSlug() {
+  if (process.env.GH_REPO) return process.env.GH_REPO;
+  let u = ''; try { u = execFileSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' }).trim(); } catch { /* no remote */ }
+  const m = u.match(/github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?$/); if (!m) die(EXIT.usage, 'set GH_REPO=<owner/repo> or add a github origin remote');
+  return m[1];
+}
+function api(method, p, data) {
+  const args = ['api', '-X', method, `repos/${repoSlug()}/${p}`, '-H', 'Accept: application/vnd.github+json'];
+  if (data !== undefined) args.push('--input', '-');
+  const out = execFileSync('gh', args, { encoding: 'utf8', input: data === undefined ? '' : JSON.stringify(data), stdio: ['pipe', 'pipe', 'inherit'], maxBuffer: 64 << 20 });
+  return out.trim() ? JSON.parse(out) : null;
+}
+function apiAll(p) {
+  const all = []; const sep = p.includes('?') ? '&' : '?';
+  for (let page = 1; ; page++) { const r = api('GET', `${p}${sep}per_page=100&page=${page}`); all.push(...r); if (r.length < 100) return all; }
+}
 const github = {
-  norm(i) { return { number: i.number, title: i.title, body: i.body, state: (i.state || 'OPEN').toLowerCase(), createdAt: i.createdAt, updatedAt: i.updatedAt, labels: (i.labels || []).map(l => l.name), comments: (i.comments || []).map(c => ({ author: c.author?.login, body: c.body, createdAt: c.createdAt, human: !/<!-- agent:/.test(c.body) })) }; },
-  list() { return JSON.parse(gh('issue', 'list', '--state', 'open', '--limit', '500', '--json', 'number,title,body,labels,createdAt,updatedAt,state')).map(i => this.norm(i)); },
-  get(n) { return this.norm(JSON.parse(gh('issue', 'view', String(n), '--json', 'number,title,body,labels,createdAt,updatedAt,state,comments'))); },
-  create(title, body, labels) { const url = gh('issue', 'create', '--title', title, '--body', body, ...labels.flatMap(l => ['--label', l])).trim(); return Number(url.split('/').pop()); },
-  setLabels(n, labels) { const cur = this.get(n).labels; const add = labels.filter(l => !cur.includes(l)), rm = cur.filter(l => !labels.includes(l)); if (add.length || rm.length) gh('issue', 'edit', String(n), ...add.flatMap(l => ['--add-label', l]), ...rm.flatMap(l => ['--remove-label', l])); },
-  comment(n, body) { gh('issue', 'comment', String(n), '--body', body); },
-  close(n) { gh('issue', 'close', String(n)); },
-  editBody(n, body) { gh('issue', 'edit', String(n), '--body', body); },
+  norm(i, comments = []) { return { number: i.number, title: i.title, body: i.body || '', state: (i.state || 'open').toLowerCase(), createdAt: i.created_at, updatedAt: i.updated_at, labels: (i.labels || []).map(l => typeof l === 'string' ? l : l.name), comments: comments.map(c => ({ author: c.user?.login, body: c.body, createdAt: c.created_at, human: !/<!-- agent:/.test(c.body || '') })) }; },
+  list() { return apiAll('issues?state=open').filter(i => !i.pull_request).map(i => this.norm(i)); },
+  get(n) { const i = api('GET', `issues/${Number(n)}`); if (!i || i.pull_request) return null; return this.norm(i, apiAll(`issues/${Number(n)}/comments`)); },
+  create(title, body, labels) { return api('POST', 'issues', { title, body, labels }).number; },
+  setLabels(n, labels) { api('PUT', `issues/${Number(n)}/labels`, { labels }); },
+  comment(n, body) { api('POST', `issues/${Number(n)}/comments`, { body }); },
+  close(n) { api('PATCH', `issues/${Number(n)}`, { state: 'closed' }); },
+  editBody(n, body) { api('PATCH', `issues/${Number(n)}`, { body }); },
+  listClosed(label) { return api('GET', `issues?state=closed&labels=${encodeURIComponent(label)}&per_page=10`).filter(i => !i.pull_request).map(i => this.norm(i)); },
 };
 const B = process.env.BOARD_BACKEND === 'local' ? local : github;
 
@@ -64,7 +81,7 @@ const lastHumanReply = t => { const c = (t.comments || []).at(-1); return c ? (c
 // ---------- commands
 switch (cmd) {
   case 'list': {
-    let ts = B.list();
+    let ts = opt.closed ? (B.listClosed ? B.listClosed('type:' + (opt.type || 'meeting')) : B.list().filter(t => t.state === 'closed')) : B.list();
     if (opt.status) ts = ts.filter(t => core.statusOf(t) === opt.status);
     if (opt.kind) ts = ts.filter(t => core.kindOf(t) === opt.kind);
     if (opt.track) ts = ts.filter(t => core.trackOf(t) === opt.track);
@@ -140,7 +157,50 @@ switch (cmd) {
     B.comment(n, `<!-- agent:${r} --> ${line}`); console.log('ok');
     break;
   }
+  case 'pr': {
+    // Pull requests over REST. Dry-run (local backend) has no PRs: review the branch with git diff instead.
+    if (process.env.BOARD_BACKEND === 'local') die(EXIT.usage, 'no pull requests in dry-run mode: use git diff main...<branch>');
+    const sub = pos[0], n = pos[1];
+    const out = x => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 1));
+    if (sub === 'create') {
+      const r = role(); if (!['forge', 'scout'].includes(r)) die(EXIT.illegal, `${r} does not open pull requests`);
+      const head = opt.head || execFileSync('git', ['branch', '--show-current'], { encoding: 'utf8' }).trim();
+      if (!/^agent\/\d+-/.test(head)) die(EXIT.invalid, `branch must be agent/<n>-<slug>, got ${head}`);
+      const body = readBody(); if (!/Closes #\d+/.test(body)) die(EXIT.invalid, 'PR body must contain "Closes #<issue>"');
+      const pr = api('POST', 'pulls', { title: opt.title, head, base: opt.base || 'main', body: `<!-- agent:${r} -->\n${body}`, draft: !!opt.draft });
+      out(String(pr.number));
+    } else if (sub === 'view') {
+      const p = api('GET', `pulls/${Number(n)}`);
+      out({ number: p.number, title: p.title, state: p.state, merged: p.merged, head: p.head.ref, sha: p.head.sha, labels: p.labels.map(l => l.name), body: p.body,
+        comments: apiAll(`issues/${Number(n)}/comments`).map(c => ({ author: c.user?.login, createdAt: c.created_at, body: c.body })),
+        reviews: apiAll(`pulls/${Number(n)}/reviews`).map(c => ({ author: c.user?.login, state: c.state, body: c.body })),
+        review_comments: apiAll(`pulls/${Number(n)}/comments`).map(c => ({ path: c.path, line: c.line, body: c.body })) });
+    } else if (sub === 'diff') {
+      process.stdout.write(execFileSync('gh', ['api', `repos/${repoSlug()}/pulls/${Number(n)}`, '-H', 'Accept: application/vnd.github.diff'], { encoding: 'utf8', maxBuffer: 64 << 20 }));
+    } else if (sub === 'checks') {
+      const sha = api('GET', `pulls/${Number(n)}`).head.sha;
+      const runs = api('GET', `commits/${sha}/check-runs?per_page=100`).check_runs;
+      const state = !runs.length || runs.some(c => c.status !== 'completed') ? 'pending' : runs.every(c => ['success', 'skipped', 'neutral'].includes(c.conclusion)) ? 'pass' : 'fail';
+      out(state + '\n' + runs.map(c => `${c.name}: ${c.status}/${c.conclusion || '-'} ${c.html_url}`).join('\n'));
+    } else if (sub === 'find') {
+      const re = new RegExp(`(Closes|Fixes|Resolves) #${Number(opt.issue)}\\b`, 'i');
+      out(apiAll('pulls?state=all').filter(p => re.test(p.body || '')).map(p => `${p.number} ${p.state}${p.merged_at ? ' merged' : ''} ${p.head.ref}`).join('\n'));
+    } else if (sub === 'comment') {
+      const r = role(); const body = readBody(); if (!body) die(EXIT.usage, 'missing --body or --body-file');
+      api('POST', `issues/${Number(n)}/comments`, { body: `<!-- agent:${r} -->\n${body}` }); out('ok');
+    } else if (sub === 'approve-label') {
+      if (role() !== 'sentinel') die(EXIT.illegal, 'only sentinel labels a PR approved');
+      api('POST', `issues/${Number(n)}/labels`, { labels: ['approved-awaiting-merge'] }); out('ok');
+    } else if (sub === 'merge') {
+      if (role() !== 'sentinel') die(EXIT.illegal, 'only sentinel merges');
+      if (JSON.parse(fs.readFileSync(new URL('../team.config.json', import.meta.url), 'utf8')).autonomy !== 'auto-merge') die(EXIT.illegal, 'autonomy is not auto-merge: label approved-awaiting-merge and let the owner merge');
+      const p = api('GET', `pulls/${Number(n)}`);
+      api('PUT', `pulls/${Number(n)}/merge`, { merge_method: 'squash' });
+      api('DELETE', `git/refs/heads/${p.head.ref}`); out('merged');
+    } else die(EXIT.usage, 'usage: pr <create|view|diff|checks|find|comment|approve-label|merge> ...');
+    break;
+  }
   default:
-    console.log(`usage: board <list|show|new|move|next|comment|find-request|log> ... (see AGENTS.md)`);
+    console.log(`usage: board <list|show|new|move|next|comment|find-request|log|pr> ... (see AGENTS.md)`);
     process.exit(cmd ? EXIT.usage : 0);
 }

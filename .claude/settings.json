@@ -5,7 +5,7 @@
       "Bash(npm test:*)", "Bash(npm run:*)", "Bash(npx vitest:*)", "Bash(npx wrangler d1 migrations apply --local:*)",
       "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git fetch:*)", "Bash(git checkout:*)", "Bash(git switch:*)",
       "Bash(git add:*)", "Bash(git commit:*)", "Bash(git push origin agent/*)", "Bash(git push -u origin agent/*)",
-      "Bash(gh issue:*)", "Bash(gh pr:*)", "Bash(python -m pytest:*)", "Bash(python3 -m pytest:*)", "Bash(ruff:*)",
+      "Bash(python -m pytest:*)", "Bash(python3 -m pytest:*)", "Bash(ruff:*)",
       "WebSearch", "WebFetch"
     ],
     "deny": [

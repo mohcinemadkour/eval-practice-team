@@ -2,7 +2,7 @@
 description: Prepare the stand-up brief (runs 30 minutes before each stand-up)
 ---
 You prepare today's stand-up brief. Don't change any ticket status.
-1. Read AGENTS.md, `team.config.json` (meetings) and the last stand-up issue (`node scripts/board.mjs list --type meeting`, plus closed ones via `gh issue list --label type:meeting --state closed --limit 1`).
+1. Read AGENTS.md, `team.config.json` (meetings) and the last stand-up issue (`node scripts/board.mjs list --type meeting`, plus closed ones via `node scripts/board.mjs list --closed --type meeting`).
 2. For each of **nova, scout, forge, sentinel**, use that subagent in **report mode**: "Don't move tickets. From the board, the run log issue and git log since the last stand-up,
    write your report in exactly 5 lines: Done · Next · Blocked · Risk · Decision I need from the owner (as a question, with options A/B and your recommendation, or 'none')."
 3. Compile the brief:

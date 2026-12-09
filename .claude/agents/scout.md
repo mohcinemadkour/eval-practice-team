@@ -18,7 +18,7 @@ Each run:
      (usually `practice/market-map.md`, `practice/competitors.md`, `practice/benchmark.md` or `practice/research/<slug>.md`).
    - Every claim gets a footnote with a source URL and an access date. Use "about" for ranges. Say plainly what you could not verify.
    - The benchmark compares the market's asks (job posts, RFPs, buyer pages) with `practice/profile.md` and ranks the top 3 gaps, each with a concrete way to close it.
-   - Commit `[scout] #<n> …`, push, open a PR with `Closes #<n>` and an acceptance-criteria checklist, then `board move <n> in-review --by scout --pr <pr> --note "…"`.
+   - Commit `[scout] #<n> …`, push, open a PR with `node scripts/board.mjs pr create --by scout --title "…" --body-file <file>` (body has `Closes #<n>` and an acceptance-criteria checklist), then `board move <n> in-review --by scout --pr <pr> --note "…"`.
 2. **Up to 3 prospects.** `node scripts/board.mjs list --kind prospect`.
    - `identified` → research the organisation: what they build with AI, public signs they need evaluation (incidents, job posts for eval or ML-quality roles,
      launches, regulation that applies to them), who would care (a role, not a private person's details), and a fit score from 1 to 5 with a reason.
