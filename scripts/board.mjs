@@ -163,7 +163,7 @@ switch (cmd) {
     const sub = pos[0], n = pos[1];
     const out = x => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 1));
     if (sub === 'create') {
-      const r = role(); if (!['forge', 'scout'].includes(r)) die(EXIT.illegal, `${r} does not open pull requests`);
+      const r = role(); if (!['forge', 'scout', 'nova'].includes(r)) die(EXIT.illegal, `${r} does not open pull requests`);
       const head = opt.head || execFileSync('git', ['branch', '--show-current'], { encoding: 'utf8' }).trim();
       if (!/^agent\/\d+-/.test(head)) die(EXIT.invalid, `branch must be agent/<n>-<slug>, got ${head}`);
       const body = readBody(); if (!/Closes #\d+/.test(body)) die(EXIT.invalid, 'PR body must contain "Closes #<issue>"');
