@@ -33,3 +33,17 @@
 
 ## Dry run without GitHub
 `BOARD_BACKEND=local node seed/backlog.mjs`, then `BOARD_BACKEND=local claude` and `/team-cycle`. The board lives in `.board/state.json`.
+
+## Live setup (2026-12-09)
+| Agent | Cloud session (claude.ai/code) | Schedule (Morocco time, UTC+1) |
+|---|---|---|
+| Nova | "Eval team · Nova (chief of staff)" | every 6 h; meeting prep Mon + Thu 10:30 |
+| Forge | "Eval team · Forge (engineer)" | every 2 h |
+| Sentinel | "Eval team · Sentinel (reviewer)" | every 2 h, offset 1 h |
+| Scout | "Eval team · Scout (researcher)" | daily 06:17 |
+
+Each schedule wakes the same long-lived session (it has the repo and GitHub access attached; a fresh session per run did not).
+Schedules are stored in UTC, so if Morocco's offset changes (e.g. Ramadan), shift them in the scheduled-tasks list.
+- **Pause everyone:** commit an empty `AGENTS_PAUSED` file to `main`; delete it to resume. Or disable the scheduled tasks.
+- **Talk to one agent:** open its session and type, e.g. "Forge, why is #3 blocked?"
+- **Branch protection:** set it yourself in GitHub → Settings → Branches → `main`: require the `ci` status check, no force-push (the cloud proxy refuses that API call).
