@@ -1,0 +1,13 @@
+name = "eval-clinic"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# Secrets (set with `wrangler secret put`, or locally in app/.dev.vars):
+#   ADMIN_TOKEN - bearer token for /api/admin/*
+#   VOTE_SALT   - salt for hashing voter IPs
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eval-clinic"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"

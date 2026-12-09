@@ -1,6 +1,6 @@
 # Pulse Agent Team — Specification Set
 
-**Status:** DRAFT v0.1, awaiting validation · **Date:** 2026-12-09
+**Status:** v0.2: product = option B (AI-evaluation practice); decisions accepted in 09 · **Date:** 2026-12-09
 **Method:** specification-driven development. Nothing is implemented until this set is signed off, and every later PR cites requirement IDs.
 
 ## What we're building (one paragraph)
@@ -19,11 +19,12 @@ feature-request board whose users supply the team's backlog. The human keeps str
 | 03 | [Architecture](03-architecture.md) | Components, data flow, runtime, CI/CD, security, repo layout |
 | 04 | [Agent specifications](04-agent-specs.md) | Each agent's mission, tools, procedure, limits |
 | 05 | [Board protocol](05-board-protocol.md) | Ticket template, labels, state machine, CLI |
-| 06 | [Pulse app spec](06-pulse-app-spec.md) | Data model, API, UI, tests, seeded requests |
+| 06 | [Product spec](06-product-spec.md) | Eval clinic (data model, API), proof, market |
 | 07 | [File manifest](07-file-manifest.md) | **Every file to be developed**, its owner and phase |
 | 08 | [Delivery plan](08-delivery-plan.md) | Phases, gates, validation, Definition of Done |
 | 09 | [Decisions](09-decisions.md) | D-1…D-9 with recommendations, **need your sign-off** |
-| 10 | [Appendix: drafts](10-appendix-drafts.md) | Exact proposed text of AGENTS.md, CLAUDE.md and the 3 agent prompts |
+| 10 | [Appendix](10-appendix-drafts.md) | Superseded by the real files |
+| 11 | [Operating model](11-operating-model.md) | Meetings, escalation, training loop, safety switches |
 
 ## Sign-off checklist (for you)
 
@@ -42,3 +43,9 @@ feature-request board whose users supply the team's backlog. The human keeps str
 
 Requirement → file: `07-file-manifest.md` (Spec column). Requirement → test: the AC column in `02`.
 Hypothesis → measurement: `01 §1` and `08`. Change process: `08 §Working agreement`.
+
+## v0.2 changes (2026-12-09)
+- Product = option B: the owner's AI-evaluation practice (06 rewritten; Pulse → Eval clinic).
+- Team = 4 agents: Nova, Scout (new), Forge, Sentinel (role names in 04 map pm→nova, engineer→forge, reviewer→sentinel).
+- New prospect pipeline (`pipeline:*` labels), outreach is human-only (D-10).
+- Decisions D-1…D-12 accepted (09). Operating model added (11).

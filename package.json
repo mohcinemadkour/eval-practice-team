@@ -1,0 +1,27 @@
+{
+  "name": "eval-practice-team",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --config app/wrangler.toml",
+    "test": "vitest run",
+    "test:app": "vitest run test/app.",
+    "coverage": "vitest run --coverage",
+    "deploy": "wrangler deploy --config app/wrangler.toml",
+    "db:migrate:local": "wrangler d1 migrations apply eval-clinic --local --config app/wrangler.toml",
+    "test:board": "node --test scripts/test/*.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test:toolkit": "cd toolkit && ruff check . && python3 -m pytest -q",
+    "seed": "node seed/backlog.mjs",
+    "agent": "bash scripts/run-agent.sh"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@vitest/coverage-istanbul": "4.1.12",
+    "vitest": "4.1.12",
+    "wrangler": "4.172.1"
+  },
+  "overrides": {
+    "vite": "7.3.8"
+  }
+}

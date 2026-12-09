@@ -1,15 +1,18 @@
-# 09 · Decision Log (ADR-lite)
+# 09 · Decision Log
 
-Status values: **PROPOSED** (needs your sign-off) · ACCEPTED · REJECTED.
+Strategic and architectural decisions. Operational decisions made in meetings are GitHub issues labelled `type:decision`.
 
-| ID | Decision | Options considered | Recommendation & rationale | Status |
+| ID | Decision | Choice | Why | Status |
 |---|---|---|---|---|
-| D-1 | Board backend | (a) **GitHub Issues + labels**, (b) Notion database (as in the talk), (c) Markdown files in the repo | **(a)**: the board lives next to the PRs, `gh` is available in every runtime, there's no extra connector or credential, it works on mobile, and the labels give us the handoff. (b) needs a Notion connector in every scheduled session. (c) causes merge conflicts between agents. | PROPOSED |
-| D-2 | Agent runtime | (a) **Claude Code cloud scheduled tasks**, (b) GitHub Actions cron with an API key, (c) a local machine with cron | **(a)**: matches the talk, no API key to manage, runs are inspectable. (b) is kept as a documented fallback using the same runner script. (c) isn't always-on. | PROPOSED |
-| D-3 | Autonomy level | (a) `auto-merge`: the Reviewer merges, (b) `human-merge`: the Reviewer approves and the human merges, (c) the human reviews everything | **(b) for the first week of Phase 3, then (a)** once H3's seeded-bug test passes. The talk chose full autonomy. Safety comes from CI, branch protection and rollback. | PROPOSED |
-| D-4 | Pulse hosting | (a) **Cloudflare Workers + D1**, (b) local Node with a JSON file, (c) Vercel or Render | **(a)**: recommended in the talk, free, a public URL for real feedback (H7), instant rollback. Needs your Cloudflare account. | PROPOSED |
-| D-5 | Models | Sonnet for all · Opus for Eng/QA · Haiku for the PM | **Sonnet-class for all three to start** (the latest model available to you). Revisit with H1, H3 and H4 data. Optionally use a different model for the Reviewer to reduce shared blind spots. | PROPOSED |
-| D-6 | Team size | 3 agents vs. the 5–6 role map from the talk (+ Researcher, Designer) | **3**: "start with three, add only when clearly missing". The candidates are in 04 §5. | PROPOSED |
-| D-7 | Demo product | **Pulse** (new) vs. your existing product | **Pulse**: greenfield, small, and self-feeding (its users generate the backlog). | PROPOSED |
-| D-8 | Orchestration | Custom orchestrator vs. **schedules + labels** | **Schedules + labels**: a core principle of the talk, and H2 tests it. | PROPOSED |
-| D-9 | Language & stack | TypeScript + build vs. **JS (ESM) + JSDoc, no build** | **JS, no build**: fewer moving parts for the agents, and Workers run ESM natively. | PROPOSED |
+| D-1 | Board backend | **GitHub Issues + labels**, through `scripts/board.mjs` (a `local` backend exists for dry runs and tests) | Next to the code and PRs; `gh` works everywhere; labels are the handoff | ACCEPTED 2026-12-09 |
+| D-2 | Agent runtime | **Claude Code cloud scheduled tasks**; fallback: `scripts/run-agent.sh` from GitHub Actions or cron | No API key to manage; runs can be inspected | ACCEPTED 2026-12-09 |
+| D-3 | Autonomy | **`human-merge`** to start (Sentinel verifies and labels, the owner merges); switch `team.config.json` to `auto-merge` after the H3 seeded-bug test passes | Safety first, full autonomy once it's earned | ACCEPTED 2026-12-09 |
+| D-4 | Clinic hosting | **Cloudflare Workers + D1** (free tier); deploys are gated by the repo variable `CLINIC_DEPLOY_ENABLED` | A public URL for real leads, and instant rollback | ACCEPTED, needs the owner's Cloudflare account |
+| D-5 | Models | **Sonnet-class for all four** (`model: sonnet`); revisit with H1/H3/H4 data | Cost and quality balance | ACCEPTED 2026-12-09 |
+| D-6 | Team size | **4 agents**: Nova (PM / chief of staff), Scout (researcher, new), Forge (engineer), Sentinel (reviewer / fact-checker) | Market work is half the product, so a researcher is clearly missing from the original three | ACCEPTED 2026-12-09 |
+| D-7 | Product | **Option B: the owner's AI-evaluation practice** (clinic, proof, market); Pulse becomes the Eval clinic | The team should serve the owner's real goal, not a demo | ACCEPTED 2026-12-09 |
+| D-8 | Orchestration | Schedules + labels, no orchestrator | Principle from the talk; tested by H2 | ACCEPTED |
+| D-9 | Stack | JS (ESM) with no build step for the clinic and scripts; Python for `evalkit` | Workers run ESM natively; Python is the lingua franca of evaluation | ACCEPTED |
+| D-10 | Outreach | Agents **draft only**; the board CLI makes `draft-ready → sent` human-only | Nothing reaches a real person without the owner | ACCEPTED 2026-12-09 |
+| D-11 | Meetings | Stand-up Mon/Wed/Fri 10:00 (20 min), weekly review Fri 16:00 (45 min), monthly strategy session; time zone TBD by the owner | See 11-operating-model.md | ACCEPTED (times may change) |
+| D-12 | Approvals on GitHub | Sentinel posts a review **comment** with a per-criterion table; branch protection requires CI, not an approval | GitHub blocks self-approval when all agents share one account | ACCEPTED |

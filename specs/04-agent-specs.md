@@ -1,5 +1,8 @@
 # 04 · Agent Specifications
 
+> **v0.2:** the team is **Nova** (PM / chief of staff, §1), **Scout** (researcher, new; see `.claude/agents/scout.md`), **Forge** (engineer, §2) and **Sentinel** (reviewer and fact-checker, §3).
+> The authoritative prompts are in `.claude/agents/*.md`. The procedures below are the design intent. The market track is in `06-product-spec.md` P3, and meetings are in `11-operating-model.md`.
+
 All three agents share the same skeleton. The full prompt drafts are in `10-appendix-drafts.md`.
 
 ## 0. Common contract

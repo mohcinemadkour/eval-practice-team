@@ -1,5 +1,7 @@
 # 07 · File Manifest — every file to be developed
 
+> **v0.2:** the repo tree is the authoritative manifest. Changes from v0.1: `app/` is the Eval clinic (06 P1); new `toolkit/` (built by Forge from tickets), `practice/` (Scout), `seed/backlog.mjs`, `scripts/{clinic,path-guard}.mjs`, `team.config.json`, and agent files named `nova|scout|forge|sentinel`. Meeting notes and decisions are GitHub issues, not files.
+
 **Owner:** who writes and maintains the file after bootstrap. *Human* = only humans change it (guarded by CODEOWNERS and the CI path guard).
 *Bootstrap* = written once in Phase 1 by Claude Code under your supervision, then maintained by the agents where noted.
 **Phase:** see `08-delivery-plan.md`.

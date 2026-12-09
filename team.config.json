@@ -1,0 +1,12 @@
+{
+  "autonomy": "human-merge",
+  "clinic_url": "",
+  "timezone": "TODO(owner): e.g. Europe/Paris",
+  "meetings": {
+    "standup": { "days": ["Mon", "Wed", "Fri"], "time": "10:00", "minutes": 20 },
+    "weekly_review": { "day": "Fri", "time": "16:00", "minutes": 45 },
+    "strategy": { "rule": "first Monday of the month", "time": "10:30", "minutes": 60 }
+  },
+  "limits": { "nova_new_tickets_per_run": 10, "scout_prospects_per_run": 3, "max_review_rounds": 3 },
+  "max_turns": { "nova": 60, "scout": 60, "forge": 90, "sentinel": 50 }
+}

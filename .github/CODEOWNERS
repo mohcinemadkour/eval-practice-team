@@ -1,0 +1,9 @@
+# Human-owned: agents may not change these (also enforced by scripts/path-guard.mjs in CI).
+/.github/            @OWNER
+/.claude/            @OWNER
+/AGENTS.md           @OWNER
+/CLAUDE.md           @OWNER
+/specs/              @OWNER
+/team.config.json    @OWNER
+/practice/profile.md @OWNER
+/scripts/board*.mjs  @OWNER

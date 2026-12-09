@@ -1,6 +1,6 @@
 # 00 · Vision, Goals & Scope
 
-**Status:** DRAFT for validation · **Date:** 2026-12-09 · **Source:** the talk "Run Your Product Team on AI Agents" (Aki, TAI Labs)
+**Status:** v0.2, product = option B (see 09 D-7) · **Date:** 2026-12-09 · **Source:** the talk "Run Your Product Team on AI Agents" (Aki, TAI Labs)
 
 ## 1. Problem
 
@@ -15,15 +15,15 @@ Map a product team one-to-one onto AI agents. Agents handle the repetitive loop
 The team is built and run with **Claude Code**: agents are Claude Code subagents, they coordinate through a
 shared issue board (labels are the handoff), each runs on its own cloud schedule, and there's **no custom orchestrator**.
 
-To prove it works end to end, the team builds and runs a real demo product, **Pulse**: a public feature-request board.
-Pulse also serves as the team's feedback source: users post ideas there, and the agents ship them.
+The team works on the owner's **AI-evaluation practice** (06-product-spec.md): an **Eval clinic** where AI teams describe their evaluation problems
+(leads and market signal), **proof** (the open-source `evalkit` toolkit and case studies), and the **market** (map, competitors, skills benchmark, prospect pipeline).
 
 ## 3. Goals (this release)
 
 | # | Goal | Measured by |
 |---|---|---|
 | G1 | A working 3-agent team (PM, Engineer, Reviewer/QA) that runs unattended on schedules | Seven consecutive days of scheduled runs with no manual restarts |
-| G2 | Close the loop end to end: a user request in Pulse becomes a released feature with no human code-writing | ≥ 5 requests reach `released` |
+| G2 | Close the loop: clinic submissions and market research become shipped proof and qualified prospects | ≥ 5 tickets `released`, ≥ 10 prospects researched, the first conversations started |
 | G3 | Keep humans on judgment only | Human time ≤ 1 h/week, spent on `blocked` items and merges |
 | G4 | Make the setup reproducible and easy to extend | A new agent added in under 15 minutes using the README recipe |
 | G5 | Stay safe and cheap | Zero secret leaks, zero direct pushes to `main`, cost per shipped ticket within the H4 target |

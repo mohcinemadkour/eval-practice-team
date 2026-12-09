@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/board.mjs:*)", "Bash(node scripts/clinic.mjs:*)", "Bash(node scripts/metrics.mjs:*)",
+      "Bash(npm test:*)", "Bash(npm run:*)", "Bash(npx vitest:*)", "Bash(npx wrangler d1 migrations apply --local:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git fetch:*)", "Bash(git checkout:*)", "Bash(git switch:*)",
+      "Bash(git add:*)", "Bash(git commit:*)", "Bash(git push origin agent/*)", "Bash(git push -u origin agent/*)",
+      "Bash(gh issue:*)", "Bash(gh pr:*)", "Bash(python -m pytest:*)", "Bash(python3 -m pytest:*)", "Bash(ruff:*)",
+      "WebSearch", "WebFetch"
+    ],
+    "deny": [
+      "Edit(.github/**)", "Write(.github/**)", "Edit(.claude/**)", "Write(.claude/**)",
+      "Edit(AGENTS.md)", "Write(AGENTS.md)", "Edit(specs/**)", "Write(specs/**)",
+      "Edit(team.config.json)", "Write(team.config.json)", "Edit(practice/profile.md)", "Write(practice/profile.md)",
+      "Bash(git push origin main*)", "Bash(git push --force*)", "Bash(git push -f*)",
+      "Bash(gh repo delete:*)", "Bash(gh issue delete:*)", "Bash(npx wrangler deploy:*)", "Bash(wrangler deploy:*)",
+      "Bash(env)", "Bash(printenv:*)", "Read(.dev.vars)", "Read(app/.dev.vars)"
+    ]
+  }
+}
