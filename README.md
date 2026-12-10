@@ -3,6 +3,12 @@
 An AI product team (four Claude Code agents) that runs an **AI-evaluation practice** with you:
 it finds teams that need their AI systems evaluated, builds public proof of your skill, and keeps you benchmarked against the market.
 
+### Watch: meet the team (6 min, with narration)
+[![Meet the agent team: click to play the video](docs/media/agent-team-explainer-poster.jpg)](docs/media/agent-team-explainer.mp4)
+
+Who the agents are, how meetings and escalations work, and how to train them. Click the picture, then **View raw** to play it
+(or download [`docs/media/agent-team-explainer.mp4`](docs/media/agent-team-explainer.mp4)).
+
 | Agent | Role | Runs |
 |---|---|---|
 | **Nova** | Chief of staff: triage, tickets, priorities, release notes, meeting briefs | every 6h |
