@@ -20,8 +20,14 @@ Easiest of all: open the **"Eval team · Team lead"** session in Claude Code and
 https://github.com/user-attachments/assets/76f56c46-a674-41b7-9e9c-245dbf635580
 
 
-Who the agents are, how meetings and escalations work, and how to train them. GitHub can't preview video files in the repo:
-click the picture or **View raw** to download the MP4 (16 MB), then play it on your computer.
+Who the agents are, how meetings and escalations work, and how to train them.
+
+### Watch: how to work with the team, step by step (6 min)
+<!-- To play inline: edit this README on github.com and drag docs/media/how-to-work-with-your-team.mp4 (or the small copy) onto this line. -->
+[![How to work with your agent team](docs/media/how-to-work-with-your-team-poster.jpg)](docs/media/how-to-work-with-your-team.mp4)
+
+Eight scenarios: what's new, answering a question, merging approved work, sending an outreach draft, the Mon/Thu meeting,
+a new idea or priority, correcting an agent, and pausing the team. Click the picture to download the MP4.
 
 | Agent | Role | Runs |
 |---|---|---|
