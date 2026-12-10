@@ -6,8 +6,8 @@ it finds teams that need their AI systems evaluated, builds public proof of your
 ### Watch: meet the team (6 min, with narration)
 [![Meet the agent team: click to play the video](docs/media/agent-team-explainer-poster.jpg)](docs/media/agent-team-explainer.mp4)
 
-Who the agents are, how meetings and escalations work, and how to train them. Click the picture, then **View raw** to play it
-(or download [`docs/media/agent-team-explainer.mp4`](docs/media/agent-team-explainer.mp4)).
+Who the agents are, how meetings and escalations work, and how to train them. GitHub can't preview video files in the repo:
+click the picture or **View raw** to download the MP4 (16 MB), then play it on your computer.
 
 | Agent | Role | Runs |
 |---|---|---|
