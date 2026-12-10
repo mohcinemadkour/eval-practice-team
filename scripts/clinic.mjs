@@ -5,6 +5,14 @@
 // Config: clinic_url in team.config.json or env CLINIC_URL. Auth: env CLINIC_ADMIN_TOKEN, or a network
 // credential the cloud environment injects for the clinic host. Dry runs: env CLINIC_FIXTURE=<json file>.
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+
+// In cloud sessions, Node's built-in fetch only uses the HTTPS proxy when NODE_USE_ENV_PROXY=1 is set at
+// startup. If a proxy is configured but that flag is missing, re-run this script once with it set.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && process.env.NODE_USE_ENV_PROXY !== '1') {
+  const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit', env: { ...process.env, NODE_USE_ENV_PROXY: '1' } });
+  process.exit(r.status ?? 1);
+}
 
 const cfg = JSON.parse(fs.readFileSync(new URL('../team.config.json', import.meta.url), 'utf8'));
 const base = (process.env.CLINIC_URL || cfg.clinic_url || '').replace(/\/$/, '');
