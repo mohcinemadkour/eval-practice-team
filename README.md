@@ -4,7 +4,10 @@ An AI product team (four Claude Code agents) that runs an **AI-evaluation practi
 it finds teams that need their AI systems evaluated, builds public proof of your skill, and keeps you benchmarked against the market.
 
 ### Watch: meet the team (6 min, with narration)
-[![Meet the agent team: click to play the video](docs/media/agent-team-explainer-poster.jpg)](docs/media/agent-team-explainer.mp4)
+
+
+https://github.com/user-attachments/assets/76f56c46-a674-41b7-9e9c-245dbf635580
+
 
 Who the agents are, how meetings and escalations work, and how to train them. GitHub can't preview video files in the repo:
 click the picture or **View raw** to download the MP4 (16 MB), then play it on your computer.
