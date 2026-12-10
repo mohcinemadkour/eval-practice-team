@@ -149,7 +149,7 @@ test('path guard flags human-owned paths', async () => {
 
 test('CLI: priority changes are nova/human only and audited', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'board-'));
-  const env = { ...process.env, BOARD_BACKEND: 'local', BOARD_STATE: path.join(dir, 'state.json'), CLAUDE_AGENT_ROLE: '' };
+  const env = { ...process.env, BOARD_BACKEND: 'local', CLAUDE_AGENT_ROLE: '', CI: '' };
   const cli = (...a) => execFileSync('node', [path.resolve('scripts/board.mjs'), ...a], { env, cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   const f = path.join(dir, 'b.md'); fs.writeFileSync(f, GOOD);
   const n = cli('new', '--by', 'nova', '--title', 'x', '--type', 'feature', '--track', 'build', '--priority', 'P3', '--body-file', f).trim();
