@@ -77,9 +77,17 @@ describe('GET /', () => {
     expect(html).not.toContain('Thank you');
   });
 
-  it('does not render placeholder owner copy or an empty book-a-call link', async () => {
+  it('renders the owner copy and book-a-call link, never a placeholder', async () => {
     const html = await page();
     expect(html).not.toContain('TODO(owner)');
+    expect(html).toContain(esc(content.ownerName));
+    expect(html).toContain(`href="${esc(content.bookCallUrl)}"`);
+  });
+
+  it('hides placeholder owner copy and an empty book-a-call link', () => {
+    const html = renderPage({ requests: [], content: { ...content, ownerName: 'TODO(owner)', ownerBio: '', bookCallUrl: '' } });
+    expect(html).not.toContain('TODO(owner)');
+    expect(html).not.toContain('Run by');
     expect(html).not.toContain('Book a call');
   });
 
