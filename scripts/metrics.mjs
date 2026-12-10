@@ -26,7 +26,7 @@ export function computeMetrics(tickets) {
   }).filter(Number.isFinite);
   const firstReview = t => moves(t).find(x => x.by === 'sentinel' && x.m[1] === 'in-review' && ['done', 'changes-requested'].includes(x.m[2]));
   const reviewed = work.map(firstReview).filter(Boolean);
-  const count = (list) => list.reduce((o, t) => { const s = core.statusOf(t) || '(none)'; o[s] = (o[s] || 0) + 1; return o; }, {});
+  const count = (list) => list.reduce((o, t) => { const s = core.statusOf(t); if (s) o[s] = (o[s] || 0) + 1; return o; }, {});
   return {
     leadTimeMedianDays: median(leads),
     reviewed: reviewed.length,
@@ -49,13 +49,15 @@ export function formatMetrics(m) {
   ].join('\n');
 }
 
-function board(...args) { return JSON.parse(execFileSync('node', [BOARD, ...args], { encoding: 'utf8', maxBuffer: 64 << 20 })); }
+const board = (...args) => JSON.parse(execFileSync('node', [BOARD, ...args], { encoding: 'utf8', maxBuffer: 64 << 20 }));
 
-export function loadTickets() {
+/** `list --json` has no comments on the GitHub backend, so work tickets are completed with `show <n> --json`.
+ *  `fetch` is injectable so tests need no network. */
+export function loadTickets(fetch = board) {
   const byNumber = new Map();
-  for (const t of board('list', '--json')) byNumber.set(t.number, t);
-  for (const type of CLOSED_TYPES) for (const t of board('list', '--closed', '--type', type, '--json')) byNumber.set(t.number, t);
-  return [...byNumber.values()];
+  for (const t of fetch('list', '--json')) byNumber.set(t.number, t);
+  for (const type of CLOSED_TYPES) for (const t of fetch('list', '--closed', '--type', type, '--json')) byNumber.set(t.number, t);
+  return [...byNumber.values()].map(t => (core.kindOf(t) === 'work' && !(t.comments || []).length ? { ...t, comments: fetch('show', String(t.number), '--json').comments || [] } : t));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

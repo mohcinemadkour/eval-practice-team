@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { computeMetrics, formatMetrics } from '../metrics.mjs';
+import { computeMetrics, formatMetrics, loadTickets } from '../metrics.mjs';
 
 const D = d => `2026-12-${String(d).padStart(2, '0')}T00:00:00Z`;
 const audit = (role, from, to, day) => ({ author: 'x', human: false, createdAt: D(day), body: `<!-- agent:${role} --> **${from} → ${to}**: note` });
@@ -67,4 +67,27 @@ test('CLI runs against the local backend and prints the report', () => {
   const out = execFileSync('node', [path.resolve('scripts/metrics.mjs')], { env, cwd: dir, encoding: 'utf8' });
   assert.match(out, /Lead time.*3/);
   assert.match(out, /released: 3/);
+});
+
+test('loadTickets fills in comments via show when list returns none (GitHub backend)', () => {
+  const bare = board.map(t => ({ ...t, comments: [] }));
+  const calls = [];
+  const fake = (...args) => {
+    calls.push(args.join(' '));
+    if (args[0] === 'list') return args.includes('--closed') ? [] : bare;
+    if (args[0] === 'show') return board.find(t => t.number === Number(args[1]));
+    throw new Error('unexpected ' + args);
+  };
+  const tickets = loadTickets(fake);
+  const m = computeMetrics(tickets);
+  assert.equal(m.leadTimeMedianDays, 3);
+  assert.equal(m.firstPassRate, 2 / 3);
+  assert.equal(m.autonomyRate, 2 / 3);
+  assert.ok(calls.includes('show 10 --json'));
+  assert.ok(!calls.includes('show 15 --json'), 'prospects need no audit data');
+});
+
+test('tickets with no status label are not counted', () => {
+  const m = computeMetrics([...board, { number: 30, title: 'x', state: 'closed', createdAt: D(1), comments: [], labels: ['type:chore', 'track:build'] }]);
+  assert.equal(m.status['(none)'], undefined);
 });
