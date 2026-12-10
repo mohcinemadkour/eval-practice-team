@@ -1,6 +1,6 @@
 {
   "autonomy": "human-merge",
-  "clinic_url": "",
+  "clinic_url": "https://eval-clinic.mohcine-madkour.workers.dev",
   "timezone": "Africa/El_Aaiun",
   "meetings": {
     "standup": {
