@@ -26,6 +26,7 @@ const WORK_RULES = [
   ['in-review', 'done', ['sentinel', 'human']],
   ['in-review', 'changes-requested', ['sentinel', 'human']],
   ['done', 'released', ['nova', 'human']],
+  ['done', 'changes-requested', ['human']],           // the owner rejects approved work before merging
   ['*', 'blocked', ['nova', 'scout', 'forge', 'sentinel', 'human']],
   ['blocked', 'backlog', ['nova', 'human']],
   ['blocked', 'ready', ['nova', 'human']],

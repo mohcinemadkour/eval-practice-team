@@ -3,6 +3,17 @@
 An AI product team (four Claude Code agents) that runs an **AI-evaluation practice** with you:
 it finds teams that need their AI systems evaluated, builds public proof of your skill, and keeps you benchmarked against the market.
 
+### Your inbox (bookmark these)
+| What | Link | What you do |
+|---|---|---|
+| ❓ Questions for you | [blocked tickets](https://github.com/mohcinemadkour/eval-practice-team/issues?q=is%3Aopen+label%3Astatus%3Ablocked%2Cpipeline%3Ablocked) | Answer in one comment: Nova applies it on its next run |
+| ✉️ Drafts to send | [draft-ready prospects](https://github.com/mohcinemadkour/eval-practice-team/issues?q=is%3Aopen+label%3Apipeline%3Adraft-ready) | Send it yourself, then tell the Team lead session "I sent #n" |
+| ✅ Approved work | [PRs awaiting your merge](https://github.com/mohcinemadkour/eval-practice-team/pulls?q=is%3Aopen+label%3Aapproved-awaiting-merge) | Read Sentinel's table, then **Squash and merge** |
+| 🗓️ Meeting briefs | [stand-up issues](https://github.com/mohcinemadkour/eval-practice-team/issues?q=is%3Aopen+label%3Atype%3Ameeting) | Posted Mon + Thu 10:30 (Morocco) for the 11:00 meeting |
+| 📜 What happened | [run log](https://github.com/mohcinemadkour/eval-practice-team/issues?q=label%3Atype%3Arunlog) | One `RUN` line per agent run |
+
+Easiest of all: open the **"Eval team · Team lead"** session in Claude Code and ask *"What's new, and do I need to do anything?"*
+
 ### Watch: meet the team (6 min, with narration)
 
 

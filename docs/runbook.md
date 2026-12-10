@@ -41,6 +41,7 @@
 | Forge | "Eval team · Forge (engineer)" | every 2 h |
 | Sentinel | "Eval team · Sentinel (reviewer)" | every 2 h, offset 1 h |
 | Scout | "Eval team · Scout (researcher)" | daily 06:17 |
+| **You** | "Eval team · Team lead" | no schedule: your session for check-ins, `/standup`, `/weekly-review`, new tickets, rule changes |
 
 Each schedule wakes the same long-lived session (it has the repo and GitHub access attached; a fresh session per run did not).
 Schedules are stored in UTC, so if Morocco's offset changes (e.g. Ramadan), shift them in the scheduled-tasks list.

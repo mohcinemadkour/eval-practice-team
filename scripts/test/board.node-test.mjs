@@ -23,6 +23,8 @@ test('transition matrix: makers, reviewer, human', () => {
   assert.ok(mv('in-review', 'done', 'sentinel'));
   assert.ok(mv('in-review', 'changes-requested', 'sentinel'));
   assert.ok(!mv('done', 'released', 'sentinel'));
+  assert.ok(mv('done', 'changes-requested', 'human'), 'owner can send approved work back');
+  assert.ok(!mv('done', 'changes-requested', 'sentinel'));
   assert.ok(mv('done', 'released', 'nova'));
   for (const r of ['nova', 'scout', 'forge', 'sentinel', 'human']) assert.ok(mv('in-progress', 'blocked', r));
   assert.ok(!mv('in-progress', 'closed', 'nova'));
@@ -143,4 +145,16 @@ test('path guard flags human-owned paths', async () => {
   const { violations } = await import('../path-guard.mjs');
   assert.deepEqual(violations(['app/src/index.js', 'AGENTS.md', '.claude/agents/forge.md', 'specs/02-requirements.md', 'practice/profile.md', 'practice/market-map.md', '.github/workflows/ci.yml']),
     ['AGENTS.md', '.claude/agents/forge.md', 'specs/02-requirements.md', 'practice/profile.md', '.github/workflows/ci.yml']);
+});
+
+test('CLI: priority changes are nova/human only and audited', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'board-'));
+  const env = { ...process.env, BOARD_BACKEND: 'local', BOARD_STATE: path.join(dir, 'state.json'), CLAUDE_AGENT_ROLE: '' };
+  const cli = (...a) => execFileSync('node', [path.resolve('scripts/board.mjs'), ...a], { env, cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const f = path.join(dir, 'b.md'); fs.writeFileSync(f, GOOD);
+  const n = cli('new', '--by', 'nova', '--title', 'x', '--type', 'feature', '--track', 'build', '--priority', 'P3', '--body-file', f).trim();
+  assert.match(cli('priority', n, 'P1', '--by', 'human', '--note', 'stand-up: deadline'), /P3 → P1/);
+  assert.throws(() => cli('priority', n, 'P2', '--by', 'forge', '--note', 'x'));
+  const t = JSON.parse(cli('show', n, '--json'));
+  assert.ok(t.labels.includes('priority:P1') && !t.labels.includes('priority:P3'));
 });

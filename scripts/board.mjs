@@ -135,6 +135,18 @@ switch (cmd) {
     console.log(`#${t.number}: ${from} → ${to}`);
     break;
   }
+  case 'priority': {
+    const r = role(), pri = pos[1]; if (!pos[0] || !pri) die(EXIT.usage, 'usage: priority <n> P1|P2|P3 --by nova|human --note "why"');
+    if (!['nova', 'human'].includes(r)) die(EXIT.illegal, `${r} cannot change priorities`);
+    if (!core.PRIORITIES.includes(pri)) die(EXIT.invalid, `bad priority ${pri}`);
+    if (!opt.note || opt.note === true) die(EXIT.usage, 'missing --note (it becomes the audit trail)');
+    const t = B.get(pos[0]); if (!t) die(EXIT.invalid, `no ticket ${pos[0]}`);
+    const from = core.priorityOf(t); if (from === pri) { console.log(`#${t.number}: already ${pri}`); break; }
+    B.setLabels(t.number, [...t.labels.filter(l => !l.startsWith('priority:')), 'priority:' + pri]);
+    B.comment(t.number, `<!-- agent:${r} --> **priority ${from} → ${pri}** — ${opt.note}`);
+    console.log(`#${t.number}: ${from} → ${pri}`);
+    break;
+  }
   case 'next': {
     const r = role(); const t = core.nextFor(r, B.list());
     console.log(t ? (opt.json ? JSON.stringify(t) : fmt(t)) : '');
@@ -201,6 +213,6 @@ switch (cmd) {
     break;
   }
   default:
-    console.log(`usage: board <list|show|new|move|next|comment|find-request|log|pr> ... (see AGENTS.md)`);
+    console.log(`usage: board <list|show|new|move|priority|next|comment|find-request|log|pr> ... (see AGENTS.md)`);
     process.exit(cmd ? EXIT.usage : 0);
 }

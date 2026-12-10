@@ -25,6 +25,7 @@ node scripts/board.mjs list [--status s] [--kind work|prospect] [--track build|m
 node scripts/board.mjs show <n>          next --for <role>          find-request <id>
 node scripts/board.mjs new --by <role> --title "…" --type feature|bug|chore|research|case-study|prospect --track build|market --priority P1|P2|P3 --body-file f
 node scripts/board.mjs move <n> <status> --by <role> --note "why" [--pr N] [--expect <current status>]
+node scripts/board.mjs priority <n> P1|P2|P3 --by nova|human --note "why"
 node scripts/board.mjs comment <n> --by <role> --body "…"        log --by <role> --line "RUN …"
 node scripts/board.mjs pr create|view|diff|checks|find|comment|approve-label|merge …   (pull requests)
 ```
