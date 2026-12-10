@@ -9,5 +9,5 @@ compatibility_date = "2025-09-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "eval-clinic"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "65c27961-02d8-43df-973c-2272251accfa"
 migrations_dir = "migrations"
