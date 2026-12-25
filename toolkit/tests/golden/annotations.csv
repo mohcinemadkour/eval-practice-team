@@ -1,0 +1,10 @@
+trace_id,failure_mode,note
+t1,wrong_date,"Said ""March 3"", source says March 5"
+t2,missing citation,No link for the refund claim
+t3,wrong_date,"Off by one day
+across time zones"
+t4,wrong_date,A third note that must not be shown
+t5,tone | style,Used a | in the reply and a <b> tag
+t6,missing citation,
+t1,missing citation,No link for the refund claim
+t7,refusal,

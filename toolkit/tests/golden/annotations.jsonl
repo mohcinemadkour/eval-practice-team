@@ -1,0 +1,9 @@
+{"trace_id": "t1", "failure_mode": "wrong_date", "note": "Said \"March 3\", source says March 5"}
+{"trace_id": "t2", "failure_mode": "missing citation", "note": "No link for the refund claim"}
+
+{"trace_id": "t3", "failure_mode": "wrong_date", "note": "Off by one day\nacross time zones"}
+{"trace_id": "t4", "failure_mode": "wrong_date", "note": "A third note that must not be shown"}
+{"trace_id": "t5", "failure_mode": "tone | style", "note": "Used a | in the reply and a <b> tag"}
+{"trace_id": "t6", "failure_mode": "missing citation", "note": null}
+{"trace_id": "t1", "failure_mode": "missing citation", "note": "No link for the refund claim"}
+{"trace_id": "t7", "failure_mode": "refusal"}
